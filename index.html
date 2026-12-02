@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malang Lab</title>
+<meta name="description" content="말랑한 캐주얼 게임을 만드는 Malang Lab">
+<link rel="icon" href="wururu-jump/icon-192.png">
+<style>
+:root{--bg:#fff7fb;--ink:#4a2350;--soft:#8a5a8e;--pink:#ff4f86;--line:#ffd0e2;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1e1430;--ink:#f6e9f7;--soft:#cdb3d3;--pink:#ff7aa8;--line:#4a3460;--card:#2a1d40}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;flex-direction:column;align-items:center;padding:56px 16px 32px}
+h1{margin:0;font-size:40px;letter-spacing:-.5px}
+h1 span{color:var(--pink)}
+.sub{margin:6px 0 36px;color:var(--soft)}
+.game{display:flex;gap:16px;align-items:center;width:100%;max-width:440px;padding:16px;background:var(--card);border:2px solid var(--line);border-radius:22px;color:inherit;text-decoration:none}
+.game img{width:72px;height:72px;border-radius:18px;flex:none}
+.game b{display:block;font-size:20px}
+.game small{color:var(--soft);word-break:keep-all}
+.game .go{margin-left:auto;padding:8px 14px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;white-space:nowrap}
+footer{margin-top:auto;padding-top:48px;font-size:14px;color:var(--soft);text-align:center}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<h1>Malang <span>Lab</span></h1>
+<p class="sub">말랑말랑한 캐주얼 게임을 만들어요</p>
+<a class="game" href="wururu-jump/">
+  <img src="wururu-jump/icon-192.png" alt="">
+  <div><b>우르르 점프</b><small>탭 한 번에 다 같이 점프!</small></div>
+  <span class="go">플레이</span>
+</a>
+<footer>
+  <a href="wururu-jump/privacy.html">개인정보 처리방침 · Privacy</a><br>
+  문의 zlfmzflrm@gmail.com
+</footer>
+</body>
+</html>

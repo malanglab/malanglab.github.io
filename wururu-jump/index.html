@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15122e">
+<title>우르르 점프</title>
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="우르르 점프">
+  <script type="module" crossorigin src="./assets/index-Oxcck3eJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B8u6fM0n.css">
+</head>
+<body>
+<canvas id="game" aria-label="게임 화면"></canvas>
+<div class="hud" id="hud">
+  <div><div class="score" id="sc">0</div><div class="mult" id="mu">×1</div></div>
+  <div class="right"><div class="rinfo"><div class="rpill"><span id="bs">최고 0</span><span class="rdot">·</span><span id="nxl">다음 합류</span></div><div class="next"><i id="nx"></i></div></div><div class="btns"><button class="mute" id="pzb" type="button" hidden data-t="pause">일시정지</button><button class="mute" id="setb" type="button" data-t="settings">설정</button></div></div>
+</div>
+<div id="banner" aria-live="polite"></div>
+
+<div class="menu" id="menu">
+  <h1 class="logo" id="logo"><span><i style="--c:#ff5d5d;--d:0s">우</i><i style="--c:#ff9f43;--d:0.08s">르</i><i style="--c:#ffd23f;--d:0.16s">르</i></span><span><i style="--c:#4fd67a;--d:0.24s">점</i><i style="--c:#45b4ff;--d:0.32s">프</i></span></h1>
+  <p class="logo-en" data-t="logoSub">WURURU JUMP</p>
+  <div class="menu-bot">
+    <button class="play" id="playb" type="button" data-t="classic">클래식</button>
+    <button class="play chal" id="chalb" type="button"><span data-t="challenge">챌린지</span><small data-t="chalSub">부활 없이 랭킹 도전</small></button>
+    <div class="mrow"><button class="wbtn" id="worldb" type="button"><i class="ic ic-world" aria-hidden="true"></i><span data-t="pickWorld">세계 고르기</span></button><button class="wbtn" id="rankb" type="button"><i class="ic ic-rank" aria-hidden="true"></i><span data-t="rank">랭킹</span></button><button class="wbtn" id="shopb" type="button"><i class="ic ic-shop" aria-hidden="true"></i><span data-t="shop">꾸미기</span></button></div>
+    <p class="mbest" id="mbest">클래식 최고 0 · 챌린지 최고 0</p>
+  </div>
+  <div class="topl"><div class="prof"><canvas id="profb"></canvas><div class="pinfo"><b id="profl">레벨 1</b><div class="xbar"><i id="profx"></i></div></div></div>
+  <div class="coinc"><span class="candy"></span><b id="coinn">0</b></div></div>
+</div>
+
+<div class="card" id="pz" hidden>
+  <p class="lbl" data-t="pause">일시정지</p>
+  <p class="big" data-t="resting">잠깐 쉬는 중</p>
+  <p class="go" data-t="tapResume">화면을 탭하면 이어서 달려요</p>
+</div>
+<div class="cdn" id="cdn" hidden></div>
+
+<div class="card setc" id="sets" hidden role="dialog" aria-label="설정">
+  <p class="lbl" data-t="settings">설정</p>
+  <div class="tog"><span data-t="music">배경 음악</span><button class="sw" id="t-music" type="button" aria-pressed="true" aria-label="배경 음악"></button></div>
+  <div class="tog"><span data-t="sfx">효과음</span><button class="sw" id="t-sfx" type="button" aria-pressed="true" aria-label="효과음"></button></div>
+  <div class="tog"><span data-t="vib">진동</span><button class="sw" id="t-vib" type="button" aria-pressed="true" aria-label="진동"></button></div>
+  <div class="tog"><span data-t="gfx">화질</span><button class="langb" id="t-gfx" type="button">자동</button></div>
+  <div class="tog"><span data-t="lang">언어</span><button class="langb" id="t-lang" type="button" data-t="langName">한국어</button></div>
+  <div class="tog"><span data-t="privacy">개인정보 처리방침</span><button class="langb" id="t-priv" type="button" data-t="view">보기</button></div>
+  <div class="tog" id="adprivrow" hidden><span data-t="adPrivacy">광고 개인정보 설정</span><button class="langb" id="t-adpriv" type="button" data-t="change">바꾸기</button></div>
+  <button class="close" id="setx" type="button" data-t="close">닫기</button>
+</div>
+
+<div class="card wsel" id="wsel" hidden role="dialog" aria-label="세계 고르기"><div class="wbox">
+  <div class="whead"><p class="lbl" data-t="pickWorld">세계 고르기</p><div class="wcoin"><span class="candy"></span><b id="wcoin">0</b></div></div>
+  <p class="wnote" data-t="worldNote">열어 둔 세계를 차례로 달려요. 출발할 세계를 골라 보세요.</p>
+  <div class="wgrid" id="wgrid"></div>
+  <button class="close" id="wx" type="button" data-t="close">닫기</button>
+</div></div>
+
+<div class="card wsel shop" id="shop" hidden role="dialog" aria-label="꾸미기"><div class="wbox">
+  <div class="whead"><p class="lbl" data-t="shop">꾸미기</p><div class="wcoin"><span class="candy"></span><b id="scoin">0</b></div></div>
+  <canvas id="shopcrew" aria-label="크루 미리보기"></canvas>
+  <p class="wnote" id="shopwho"></p>
+  <div class="stabs"><button type="button" id="stab-hat" data-t="hats">모자</button><button type="button" id="stab-trail" data-t="trails">점프 효과</button></div>
+  <div class="sgrid" id="sgrid"></div>
+  <p class="smsg" id="smsg"></p>
+  <button class="close" id="shopx" type="button" data-t="close">닫기</button>
+</div></div>
+
+<div class="card wsel" id="rankp" hidden role="dialog" aria-label="랭킹"><div class="wbox">
+  <p class="lbl" data-t="rankTitle">챌린지 랭킹</p>
+  <p class="wnote" data-t="rankNote">전 세계 랭킹은 출시 후 열려요. 지금은 내 챌린지 기록 10개를 보여 줘요.</p>
+  <ol class="rankl" id="rankl"></ol>
+  <button class="close" id="rkx" type="button" data-t="close">닫기</button>
+</div></div>
+
+<div class="card wsel" id="lvp" hidden role="dialog" aria-label="레벨 배지"><div class="wbox">
+  <p class="lbl" data-t="lvTitle">레벨 배지</p>
+  <p class="wnote" id="lvnote"></p>
+  <ul class="lvl" id="lvl"></ul>
+  <button class="close" id="lvx" type="button" data-t="close">닫기</button>
+</div></div>
+
+<div class="card nbadge nworld" id="nworld" hidden role="dialog" aria-label="새 세계">
+  <p class="lbl" data-t="newWorld">새 세계 열림!</p>
+  <canvas id="nwc"></canvas>
+  <p class="big" id="nwt"></p>
+  <p class="sub" id="nwl"></p>
+  <p class="go" data-t="tapClose">탭해서 닫기</p>
+</div>
+
+<div class="card nbadge" id="nbadge" hidden role="dialog" aria-label="새 배지">
+  <p class="lbl" data-t="newBadge">새 배지!</p>
+  <canvas id="nbc"></canvas>
+  <p class="big" id="nbt">도넛 배지</p>
+  <p class="sub" id="nbl">레벨 20 달성!</p>
+  <p class="go" data-t="tapClose">탭해서 닫기</p>
+</div>
+
+<div class="card wsel sharep" id="sharep" hidden role="dialog" aria-label="결과 공유"><div class="wbox">
+  <p class="lbl" data-t="shareTitle">결과 공유</p>
+  <img id="shimg" alt="">
+  <p class="wnote" id="shnote" data-t="shareHint">이미지를 길게 눌러 저장하거나 보낼 수도 있어요</p>
+  <button class="again" id="shgo" type="button" data-t="shareGo">공유하기</button>
+  <button class="close" id="shx" type="button" data-t="close">닫기</button>
+</div></div>
+
+<div class="card" id="over" hidden>
+  <button class="shareb" id="shareb" type="button" data-t="shareBtn">공유</button>
+  <p class="lbl" id="ol">전원 탈락</p>
+  <p class="big" id="fs">0</p>
+  <p class="sub" id="fb"></p>
+  <div class="coinrow"><span class="candy"></span><b id="earn">+0</b><span class="cl" data-t="candy">사탕</span><button class="dbl" id="dbl" type="button" data-t="adDouble">광고 보고 2배</button></div>
+  <div class="xprow"><canvas id="xpbc"></canvas><div class="xpi"><div class="xpt"><b id="xpl">레벨 1</b><span id="xpg">+0 경험치</span></div><div class="xbar"><i id="xpf"></i></div></div></div>
+  <ul class="list" id="fl"></ul>
+  <button class="cont" id="cont" type="button"><b data-t="adCont">광고 보고 이어하기</b><span data-t="adContSub">1명부터 다시 시작해요</span></button>
+  <div class="acts"><button class="again" id="again" type="button" data-t="again">다시 하기</button><button class="home" id="rankr" type="button" hidden data-t="rank">랭킹</button><button class="home" id="homeb" type="button" data-t="home">처음 화면</button></div>
+</div>
+
+<div class="fade" id="fade"></div>
+</body>
+</html>
